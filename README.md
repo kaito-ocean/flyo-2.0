@@ -3,7 +3,16 @@
 A personal website for **flyo**, a CS2 content creator ([Flyo405](https://www.youtube.com/@flyo405) on YouTube).
 One HTML file, no build step, no dependencies.
 
-> **Just want to see it?** Scroll through the screenshots below, or download the repo and double-click `index.html`.
+## 👉 [Open the live site](https://kaito-ocean.github.io/flyo-2.0/)
+
+| Page | Link |
+| --- | --- |
+| Home | https://kaito-ocean.github.io/flyo-2.0/ |
+| Videos panel | https://kaito-ocean.github.io/flyo-2.0/#videos |
+| Russian version | https://kaito-ocean.github.io/flyo-2.0/#ru |
+| Earlier drafts | [1](https://kaito-ocean.github.io/flyo-2.0/drafts/1-first-draft.html) · [2](https://kaito-ocean.github.io/flyo-2.0/drafts/2-dark-noclip.html) · [3](https://kaito-ocean.github.io/flyo-2.0/drafts/3-light-teki-style.html) · [4](https://kaito-ocean.github.io/flyo-2.0/drafts/4-before-videos-panel.html) |
+
+Or scroll through the screenshots below.
 
 ---
 
@@ -77,14 +86,14 @@ drafts/           earlier design directions, kept for comparison
 
 ### Earlier drafts
 
-Open any of these directly in a browser to compare directions.
+Click a file name to open that draft live.
 
 | File | Direction |
 | --- | --- |
-| `drafts/1-first-draft.html` | Dark radar / HUD look with a kill-feed clip list |
-| `drafts/2-dark-noclip.html` | Dark "noclip room" with dev textures, bug-tracker video list and console |
-| `drafts/3-light-teki-style.html` | First light version with the crate scene and hover cards |
-| `drafts/4-before-videos-panel.html` | Same, before the videos panel was redesigned |
+| [`drafts/1-first-draft.html`](https://kaito-ocean.github.io/flyo-2.0/drafts/1-first-draft.html) | Dark radar / HUD look with a kill-feed clip list |
+| [`drafts/2-dark-noclip.html`](https://kaito-ocean.github.io/flyo-2.0/drafts/2-dark-noclip.html) | Dark "noclip room" with dev textures, bug-tracker video list and console |
+| [`drafts/3-light-teki-style.html`](https://kaito-ocean.github.io/flyo-2.0/drafts/3-light-teki-style.html) | First light version with the crate scene and hover cards |
+| [`drafts/4-before-videos-panel.html`](https://kaito-ocean.github.io/flyo-2.0/drafts/4-before-videos-panel.html) | Same, before the videos panel was redesigned |
 
 ---
 
