@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flyo — cs2 content creator :3</title>
+<meta name="description" content="flyo makes CS2 videos: funny moments, edits and mods. Flyo405 on YouTube, flyo405 on Twitch.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="flyo — cs2 content creator :3">
+<meta property="og:description" content="Funny moments, edits and mods in CS2.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cpath d='M22 44 L24 10 L48 32 Z M88 44 L86 10 L62 32 Z' fill='%23fff' stroke='%23111' stroke-width='6' stroke-linejoin='round'/%3E%3Crect x='12' y='26' width='86' height='72' rx='32' fill='%23fff' stroke='%23111' stroke-width='6'/%3E%3Ccircle cx='40' cy='58' r='7' fill='%23111'/%3E%3Ccircle cx='70' cy='58' r='7' fill='%23111'/%3E%3Cpath d='M46 72 q4.5 6 9 0 q4.5 6 9 0' fill='none' stroke='%23111' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Unbounded:wght@700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111; --mute:#9a9a9a; --soft:#6b6b6b; --line:#ececec; --bg:#fff;
+  --pink:#ff2bd6; --orange:#ff7a00; --cyan:#00c2ff; --yellow:#ffd400; --red:#ff3b30;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.3,1.5,.5,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 "Inter",system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.left{display:flex;flex-direction:column;padding:68px 72px 32px 104px;min-height:100vh}
+.right{position:sticky;top:0;height:100vh;overflow:hidden;
+  background:#f7f7f7;
+  background-image:conic-gradient(#efefef 25%,transparent 0 50%,#efefef 0 75%,transparent 0);background-size:56px 56px}
+.right::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(255,255,255,.75) 100%)}
+
+/* ---------- hero ---------- */
+h1{font:500 clamp(30px,3.1vw,46px)/1.12 "Inter";letter-spacing:-.035em}
+h1 .m{color:#c4c4c4}
+h1 .w{display:inline-block;transition:transform .35s var(--spring),color .2s}
+h1 .w:hover{transform:translateY(-3px) rotate(-2deg);color:var(--pink)}
+.nw{white-space:nowrap}
+.face{font:500 .8em "JetBrains Mono";color:var(--pink);letter-spacing:0}
+
+.block{margin-top:auto;padding-top:64px;max-width:620px}
+.sec + .sec{margin-top:48px}
+.sec h2{font:500 17px "Inter";letter-spacing:-.01em;margin-bottom:20px}
+.about p{color:var(--soft);font-size:17px;line-height:1.42;letter-spacing:-.01em;max-width:600px}
+.about p + p{margin-top:22px}
+.about a{color:var(--ink);text-decoration:underline;text-decoration-color:#cfcfcf;text-underline-offset:4px;text-decoration-thickness:1.5px;transition:text-decoration-color .2s}
+.about a:hover{text-decoration-color:var(--pink)}
+
+.stack{display:grid;grid-template-columns:116px 1fr;row-gap:18px;font-size:17px;letter-spacing:-.01em}
+.stack dt{color:var(--mute)}
+.stack dd span{white-space:nowrap}
+.stack dd a{border-bottom:1.5px solid #e3e3e3}
+.stack dd a:hover{border-color:var(--pink)}
+
+/* entrance */
+.rv{animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--d,0) * 90ms + 80ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+.stk,.cat,.crate{animation:pop .7s var(--spring) backwards;animation-delay:calc(var(--i,0) * 70ms + 350ms)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.85)}}
+
+/* ---------- socials row ---------- */
+.row{display:flex;align-items:center;gap:6px;margin-top:48px;position:relative}
+.ico{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:#8d8d8d;transition:color .2s,background .2s,transform .2s var(--spring)}
+.ico:hover,.ico:focus-visible{color:var(--ink);background:#f3f3f3}
+.ico:active{transform:scale(.92)}
+.ico svg{width:22px;height:22px}
+.ico.on{color:var(--ink)}
+.explore{margin-left:auto;display:inline-flex;align-items:center;gap:10px;padding:11px 16px 11px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;transition:transform .25s var(--spring),background .2s}
+.explore:hover{transform:translateY(-2px);background:#000}
+.explore:active{transform:scale(.97)}
+.explore .n{font:500 12px "JetBrains Mono";background:rgba(255,255,255,.16);border-radius:999px;padding:1px 7px}
+.lang{display:flex;gap:2px;margin-left:8px;font:500 12px "JetBrains Mono"}
+.lang button{padding:4px 7px;border-radius:7px;color:var(--mute)}
+.lang button.on{color:var(--ink);background:#f1f1f1}
+
+/* hover cards */
+.card{position:absolute;left:-6px;bottom:calc(100% + 12px);width:296px;transform:translateY(8px) scale(.96);transform-origin:22px 100%;opacity:0;pointer-events:none;transition:opacity .18s var(--ease),transform .25s var(--ease);
+  background:#fff;border-radius:18px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 40px -8px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);overflow:hidden;text-align:left;color:var(--ink);z-index:20}
+.ico:hover .card,.ico:focus-visible .card,.ico:focus-within .card{opacity:1;transform:none;pointer-events:auto}
+.card .ban{height:64px;background:var(--c,#111);position:relative;overflow:hidden}
+.card .ban::after{content:"";position:absolute;inset:0;background-image:conic-gradient(rgba(255,255,255,.14) 25%,transparent 0 50%,rgba(255,255,255,.14) 0 75%,transparent 0);background-size:16px 16px}
+.card .av{width:58px;height:58px;border-radius:50%;background:#fff;border:4px solid #fff;margin:-30px 0 0 14px;position:relative;z-index:1;display:grid;place-items:center;box-shadow:0 0 0 1px #eee}
+.card .av svg{width:46px;height:46px}
+.card .bd{padding:8px 16px 16px}
+.card .nm{font-weight:600;font-size:16px;letter-spacing:-.01em}
+.card .hd{color:var(--mute);font-size:13px}
+.card .ds{font-size:13.5px;color:#444;margin-top:8px;line-height:1.4}
+.card .st{display:flex;gap:14px;margin-top:10px;font-size:13px;color:var(--mute)}
+.card .st b{color:var(--ink);font-weight:600}
+.card .go{display:block;margin-top:12px;text-align:center;font-size:13.5px;font-weight:500;padding:8px;border-radius:10px;background:#f3f3f3;transition:background .2s}
+.card .go:hover{background:#e9e9e9}
+
+.foot{margin-top:18px;font:400 12px "JetBrains Mono";color:#bdbdbd}
+.foot kbd{font:inherit;border:1px solid #e3e3e3;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:var(--soft)}
+
+/* ---------- right scene ---------- */
+.scene{position:absolute;inset:0;display:grid;place-items:center}
+.scene svg{width:min(92%,640px);height:auto;max-height:94vh;overflow:visible;transform:perspective(1400px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s var(--ease)}
+.stk{cursor:pointer;transition:transform .35s var(--spring),filter .25s;transform-box:fill-box;transform-origin:center}
+.stk:hover{transform:translate(-2px,-5px) rotate(-3deg) scale(1.05);filter:drop-shadow(0 10px 10px rgba(0,0,0,.18))}
+.stk:active{transform:scale(.96)}
+.cat{transform-box:fill-box;transform-origin:50% 100%;cursor:pointer}
+.cat.boop{animation:boop .55s var(--spring)}
+@keyframes boop{30%{transform:scale(1.12,.88)}60%{transform:scale(.94,1.08) translateY(-10px)}}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:tail 2.6s ease-in-out infinite}
+@keyframes tail{50%{transform:rotate(14deg)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.lamp{animation:lamp 2s ease-in-out infinite}
+@keyframes lamp{50%{opacity:.35}}
+.tip{position:absolute;pointer-events:none;font:500 12px "JetBrains Mono";background:var(--ink);color:#fff;padding:4px 9px;border-radius:8px;opacity:0;transform:translate(-50%,-140%);transition:opacity .15s;white-space:nowrap;z-index:5}
+.tip.show{opacity:1}
+
+/* ---------- videos panel (teki-style "Projects & Work") ---------- */
+.ov{position:fixed;inset:0;z-index:40;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,24vw,440px);opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .35s var(--ease),transform .5s var(--ease),visibility 0s .5s}
+.ov.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.gal{overflow-y:auto;overflow-x:hidden;padding:96px 0 140px 88px;scroll-behavior:smooth}
+.ov-head{display:flex;align-items:center;gap:26px}
+.back{width:44px;height:44px;border-radius:50%;background:#f3f3f3;display:grid;place-items:center;flex:none;transition:background .2s,transform .25s var(--spring)}
+.back:hover{background:#eaeaea}
+.back:active{transform:scale(.92)}
+.ov-head h3{font:500 clamp(34px,3.4vw,52px)/1 "Inter";letter-spacing:-.045em}
+.grp{padding-top:124px}
+.grp + .grp{padding-top:72px}
+.grp h4{font:500 18px "Inter";letter-spacing:-.015em}
+.grp > p{color:#7a7a7a;font-size:18px;letter-spacing:-.01em;margin:16px 0 34px}
+.shelf{overflow-x:auto;overflow-y:visible;perspective:1500px;perspective-origin:20% 50%;padding:6px 0 18px;margin-left:-6px;scrollbar-width:none;cursor:grab}
+.shelf::-webkit-scrollbar{display:none}
+.shelf.drag{cursor:grabbing;scroll-behavior:auto}
+.track{display:flex;gap:22px;padding:0 120px 0 6px;width:max-content;transform-style:preserve-3d}
+.vc{position:relative;display:block;flex:none;width:clamp(300px,27vw,480px);aspect-ratio:16/10.4;border-radius:26px;background:#fff;box-shadow:0 0 0 1px #ececec,0 1px 2px rgba(0,0,0,.04);padding:10px;transform-origin:0% 50%;will-change:transform;transition:box-shadow .25s}
+.vc:first-child{width:clamp(320px,30vw,540px)}
+.vc:hover{box-shadow:0 0 0 1px #dedede,0 18px 40px -18px rgba(0,0,0,.28)}
+.vc .im{display:block;width:100%;height:100%;border-radius:17px;overflow:hidden;background:#f2f2f2}
+.vc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s var(--ease)}
+.vc:hover img{transform:scale(1.035)}
+.vc .du{position:absolute;right:20px;bottom:20px;min-width:30px;height:30px;padding:0 9px;border-radius:999px;display:grid;place-items:center;background:rgba(17,17,17,.78);color:#fff;font:500 11.5px "JetBrains Mono";backdrop-filter:blur(6px)}
+.vtip{position:fixed;z-index:45;pointer-events:none;transform:translate(-50%,calc(-100% - 16px)) scale(.9);opacity:0;transition:opacity .15s,transform .2s var(--ease);
+  background:#c13bff;color:#fff;font:500 15px "Inter";letter-spacing:-.01em;padding:7px 14px;border-radius:999px;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px -6px rgba(193,59,255,.55)}
+.vtip::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.vtip small{opacity:.75;font-size:13px;margin-left:6px}
+.vtip.show{opacity:1;transform:translate(-50%,calc(-100% - 16px)) scale(1)}
+.side{background:#fafafa;display:flex;flex-direction:column;justify-content:space-between;padding:64px 56px 96px 0;border-left:1px solid #f1f1f1}
+.side .art{align-self:center;width:72%;max-width:300px;margin-left:56px}
+.side .art svg{width:100%;height:auto;display:block}
+.side .art.bump{animation:bump .6s var(--spring)}
+@keyframes bump{35%{transform:translateY(-10px) rotate(-4deg) scale(1.03)}}
+.side ul{list-style:none;position:relative;border-left:1.5px solid #e4e4e4;margin-left:56px;display:grid;gap:2px}
+.side .mark{position:absolute;left:-1.5px;top:0;width:2px;background:var(--ink);transition:transform .45s var(--ease),height .45s var(--ease)}
+.side li button{width:100%;display:flex;justify-content:space-between;align-items:baseline;padding:7px 0 7px 20px;font-size:18px;letter-spacing:-.015em;color:#a3a3a3;text-align:left;transition:color .2s}
+.side li button:hover{color:#555}
+.side li button.act{color:var(--ink)}
+.side li span{font-variant-numeric:tabular-nums}
+
+/* ---------- console (easter egg) ---------- */
+.con{position:fixed;left:50%;top:16px;width:min(640px,92vw);transform:translate(-50%,-130%);z-index:60;background:rgba(17,17,17,.94);color:#eee;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);transition:transform .35s var(--ease),visibility 0s .35s;visibility:hidden;font:13px/1.6 "JetBrains Mono";backdrop-filter:blur(10px)}
+.con.open{transform:translate(-50%,0);visibility:visible;transition:transform .35s var(--ease)}
+.con .lg{height:180px;overflow:auto;padding:14px 16px 6px;white-space:pre-wrap}
+.con .lg .u{color:#888}.con .lg .ok{color:#7ee8ff}.con .lg .er{color:#ff7ad9}.con .lg .y{color:#ffe066}
+.con .hs{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 10px}
+.con .hs button{font-size:11px;color:#aaa;border:1px solid #333;border-radius:6px;padding:0 6px}
+.con .hs button:hover{color:#fff;border-color:#777}
+.con .in{display:flex;border-top:1px solid #2a2a2a}
+.con .in span{padding:10px 0 10px 16px;color:var(--orange)}
+.con input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;padding:10px}
+.conf{position:fixed;top:-30px;z-index:70;pointer-events:none;font:600 20px "JetBrains Mono";animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
+body.lowgrav .left > *{animation:float 5s ease-in-out infinite alternate}
+body.lowgrav .left > *:nth-child(2){animation-duration:7s}
+@keyframes float{to{transform:translateY(-18px) rotate(-.6deg)}}
+
+@media (max-width:1100px){.left{padding:72px 40px 48px 48px}}
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  .left{min-height:0;padding:56px 22px 36px}
+  .block{padding-top:72px}
+  .right{position:relative;height:620px}
+  .stack{grid-template-columns:96px 1fr;font-size:16px}
+  .row{margin-top:56px;flex-wrap:wrap}
+}
+@media (hover:none){.foot{display:none}}
+@media (max-width:1100px){.gal{padding-left:48px}}
+@media (max-width:900px){
+  .ov{grid-template-columns:1fr;grid-template-rows:1fr auto}
+  .gal{padding:28px 0 60px 20px}
+  .ov-head{gap:16px}
+  .grp{padding-top:48px}.grp + .grp{padding-top:44px}
+  .grp > p{font-size:16px;margin:8px 0 18px}
+  .vc,.vc:first-child{width:78vw;border-radius:22px;padding:8px}
+  .side{padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-left:0;border-top:1px solid #eee}
+  .side .art{display:none}
+  .side ul{display:flex;gap:4px;overflow-x:auto;border-left:0;margin:0;padding:0 14px;scrollbar-width:none}
+  .side .mark{display:none}
+  .side li button{padding:7px 12px;border-radius:999px;font-size:15px;gap:8px;white-space:nowrap}
+  .side li button.act{background:#efefef}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <main class="left">
+    <h1 class="rv" style="--d:0">
+      <span data-en-html="I’m flyo. I make <span class='w'>CS2</span> <span class='nw'>videos <span class='face'>:3</span></span>" data-ru-html="Я flyo. Делаю видео по <span class='nw'><span class='w'>CS2</span> <span class='face'>:3</span></span>">I’m flyo. I make <span class="w">CS2</span> <span class="nw">videos <span class="face">:3</span></span></span><br>
+      <span data-en-html="<span class='m'>Mostly</span> <span class='w'>funny moments</span><span class='m'>,</span> <span class='w'>edits</span> <span class='m'>and</span> <span class='w'>mods</span><span class='m'>.</span>" data-ru-html="<span class='m'>В основном</span> <span class='w'>смешные моменты</span><span class='m'>,</span> <span class='w'>эдиты</span> <span class='m'>и</span> <span class='w'>моды</span><span class='m'>.</span>"><span class="m">Mostly</span> <span class="w">funny moments</span><span class="m">,</span> <span class="w">edits</span> <span class="m">and</span> <span class="w">mods</span><span class="m">.</span></span>
+    </h1>
+
+    <div class="block">
+      <section class="sec about rv" style="--d:2">
+        <h2 data-en="About" data-ru="Обо мне">About</h2>
+        <p data-en-html="I’m a CS2 content creator. My main channel is <a href='https://www.youtube.com/@flyo405' target='_blank' rel='noopener'>Flyo405</a>, with 13.9K subscribers and 47 videos of funny moments with friends, edits, custom mods and whatever new updates bring." data-ru-html="Я делаю контент по CS2. Мой основной канал — <a href='https://www.youtube.com/@flyo405' target='_blank' rel='noopener'>Flyo405</a>: 13.9K подписчиков и 47 видео со смешными моментами с друзьями, эдитами, модами и всем, что приносят новые обновления.">I’m a CS2 content creator. My main channel is <a href="https://www.youtube.com/@flyo405" target="_blank" rel="noopener">Flyo405</a>, with 13.9K subscribers and 47 videos of funny moments with friends, edits, custom mods and whatever new updates bring.</p>
+        <p data-en-html="I also run <a href='https://www.youtube.com/@flyocs' target='_blank' rel='noopener'>flyo</a>, a third channel just for funny moments in CS2, and stream on <a href='https://www.twitch.tv/flyo405' target='_blank' rel='noopener'>Twitch</a>." data-ru-html="Ещё веду <a href='https://www.youtube.com/@flyocs' target='_blank' rel='noopener'>flyo</a>, третий канал только со смешными моментами в CS2, и стримлю на <a href='https://www.twitch.tv/flyo405' target='_blank' rel='noopener'>Twitch</a>.">I also run <a href="https://www.youtube.com/@flyocs" target="_blank" rel="noopener">flyo</a>, a third channel just for funny moments in CS2, and stream on <a href="https://www.twitch.tv/flyo405" target="_blank" rel="noopener">Twitch</a>.</p>
+        <p data-en-html="Every year there’s a birthday video. The latest one is <a href='https://www.youtube.com/watch?v=eLJpMLLNCK0' target='_blank' rel='noopener'>С ДР МЕНЯ 2.1</a>." data-ru-html="Каждый год выходит видео на день рождения. Последнее — <a href='https://www.youtube.com/watch?v=eLJpMLLNCK0' target='_blank' rel='noopener'>С ДР МЕНЯ 2.1</a>.">Every year there’s a birthday video. The latest one is <a href="https://www.youtube.com/watch?v=eLJpMLLNCK0" target="_blank" rel="noopener">С ДР МЕНЯ 2.1</a>.</p>
+      </section>
+
+      <section class="sec rv" style="--d:3">
+        <h2 data-en="Channel" data-ru="Канал">Channel</h2>
+        <dl class="stack">
+          <dt data-en="Videos" data-ru="Видео">Videos</dt>
+          <dd data-en="Funny moments · Edits · Mods · Custom modes · Updates" data-ru="Смешные моменты · Эдиты · Моды · Кастомные режимы · Обновления">Funny moments · Edits · Mods · Custom modes · Updates</dd>
+          <dt data-en="Where" data-ru="Где">Where</dt>
+          <dd><a href="https://www.youtube.com/@flyo405" target="_blank" rel="noopener">Flyo405</a> · <a href="https://www.youtube.com/@flyocs" target="_blank" rel="noopener">flyo</a> · <a href="https://www.twitch.tv/flyo405" target="_blank" rel="noopener">Twitch</a> · <a href="https://t.me/flyoff405" target="_blank" rel="noopener">Telegram</a></dd>
+          <dt data-en="Speaks" data-ru="Языки">Speaks</dt>
+          <dd>Русский · English</dd>
+        </dl>
+      </section>
+    </div>
+
+    <div class="row rv" style="--d:4">
+      <a class="ico" href="https://www.youtube.com/@flyo405" target="_blank" rel="noopener" aria-label="YouTube, Flyo405">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>
+        <span class="card" style="--c:#ff3b30"><span class="ban" style="display:block"></span><span class="av"><svg viewBox="0 0 110 110"><use href="#catface"/></svg></span><span class="bd" style="display:block">
+          <span class="nm" style="display:block">Flyo405</span><span class="hd">@flyo405 · main</span>
+          <span class="ds" style="display:block">Канал, по кске чист :D</span>
+          <span class="st"><span><b>13.9K</b> subs</span><span><b>47</b> videos</span></span>
+          <span class="go">Open channel ↗</span></span></span>
+      </a>
+      <a class="ico" href="https://www.youtube.com/@flyocs" target="_blank" rel="noopener" aria-label="YouTube, flyo third channel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.8" y="5.5" width="18.4" height="13" rx="3.5"/><path d="m10 9.4 4.6 2.6-4.6 2.6Z" fill="currentColor" stroke="none"/></svg>
+        <span class="card" style="--c:#ff7a00"><span class="ban" style="display:block"></span><span class="av"><svg viewBox="0 0 110 110"><use href="#catface"/></svg></span><span class="bd" style="display:block">
+          <span class="nm" style="display:block">flyo</span><span class="hd">@flyocs · 3rd channel</span>
+          <span class="ds" style="display:block">3rd channel with funny moments in cs2 :3</span>
+          <span class="st"><span><b>641</b> subs</span><span><b>8</b> videos</span></span>
+          <span class="go">Open channel ↗</span></span></span>
+      </a>
+      <a class="ico" href="https://www.twitch.tv/flyo405" target="_blank" rel="noopener" aria-label="Twitch, flyo405">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3 3.5 6.5V19h4.2v2.4h2.4l2.4-2.4h3.4l4.6-4.6V3H5Zm13.8 10.7-2.6 2.6h-4.1l-2.4 2.4v-2.4H6.4V4.8h12.4v8.9ZM15.4 7.4h1.8v5h-1.8v-5Zm-4.7 0h1.8v5h-1.8v-5Z"/></svg>
+        <span class="card" style="--c:#9146ff"><span class="ban" style="display:block"></span><span class="av"><svg viewBox="0 0 110 110"><use href="#catface"/></svg></span><span class="bd" style="display:block">
+          <span class="nm" style="display:block">flyo405</span><span class="hd">twitch.tv/flyo405</span>
+          <span class="ds" style="display:block">Live CS2 streams. Come say hi :3</span>
+          <span class="go">Watch on Twitch ↗</span></span></span>
+      </a>
+      <a class="ico" href="https://t.me/flyoff405" target="_blank" rel="noopener" aria-label="Telegram, flyoff405">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3 2.9 11.4c-1.3.5-1.3 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.3c.3-1.3-.5-1.8-1.4-1.4Zm-3.6 3.5-8.3 7.5-.3 3.4-1.6-4.9 9.7-6.3c.4-.3.8-.1.5.3Z"/></svg>
+        <span class="card" style="--c:#2aabee"><span class="ban" style="display:block"></span><span class="av"><svg viewBox="0 0 110 110"><use href="#catface"/></svg></span><span class="bd" style="display:block">
+          <span class="nm" style="display:block">flyoff405</span><span class="hd">t.me/flyoff405</span>
+          <span class="ds" style="display:block">News, memes and new videos first.</span>
+          <span class="go">Join on Telegram ↗</span></span></span>
+      </a>
+      <a class="ico" href="https://x.com/Flyo_cs" target="_blank" rel="noopener" aria-label="X, Flyo_cs">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg>
+        <span class="card" style="--c:#111"><span class="ban" style="display:block"></span><span class="av"><svg viewBox="0 0 110 110"><use href="#catface"/></svg></span><span class="bd" style="display:block">
+          <span class="nm" style="display:block">Flyo</span><span class="hd">@Flyo_cs</span>
+          <span class="ds" style="display:block">Updates, clips and whatever happens in CS2.</span>
+          <span class="go">Follow on X ↗</span></span></span>
+      </a>
+      <button class="ico" id="snd" aria-label="Sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/><path class="w1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/></svg>
+      </button>
+      <div class="lang"><button class="on" data-l="en">EN</button><button data-l="ru">RU</button></div>
+      <button class="explore" id="explore"><span data-en="Watch videos" data-ru="Смотреть видео">Watch videos</span><span class="n" id="vcount">17</span></button>
+    </div>
+    <p class="foot rv" style="--d:5" data-en-html="psst, press <kbd>~</kbd>" data-ru-html="псс, нажми <kbd>~</kbd>">psst, press <kbd>~</kbd></p>
+  </main>
+
+  <aside class="right">
+    <div class="scene">
+      <svg viewBox="0 0 600 860" id="scene" aria-label="Illustration: a stack of crates covered in stickers with a cat sitting on top">
+        <defs>
+          <pattern id="devO" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f08a2c"/><rect width="20" height="20" fill="#f79a44"/><rect x="20" y="20" width="20" height="20" fill="#f79a44"/></pattern>
+          <pattern id="devOs" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="skewY(-30)"><rect width="40" height="40" fill="#c96a17"/><rect width="20" height="20" fill="#d6772a"/><rect x="20" y="20" width="20" height="20" fill="#d6772a"/></pattern>
+          <pattern id="devG" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#d9d9d9"/><rect width="20" height="20" fill="#e6e6e6"/><rect x="20" y="20" width="20" height="20" fill="#e6e6e6"/></pattern>
+          <pattern id="miss" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#111"/><rect width="12" height="12" fill="#ff2bd6"/><rect x="12" y="12" width="12" height="12" fill="#ff2bd6"/></pattern>
+          <pattern id="haz" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22" fill="#ffd400"/><rect width="11" height="22" fill="#111"/></pattern>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-opacity=".18"/></filter>
+          <g id="catface">
+            <path d="M22 44 L24 10 L48 32 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M88 44 L86 10 L62 32 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M28 18 L42 31 L30 36Z" fill="#ff2bd6"/><path d="M82 18 L68 31 L80 36Z" fill="#ff2bd6"/>
+            <rect x="12" y="26" width="86" height="72" rx="32" fill="#fff" stroke="#111" stroke-width="4"/>
+            <circle cx="40" cy="58" r="5.5" fill="#111"/><circle cx="70" cy="58" r="5.5" fill="#111"/>
+            <path d="M46 71 q4.5 5.5 9 0 q4.5 5.5 9 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="28" cy="72" rx="7" ry="4" fill="#ff2bd6" opacity=".45"/><ellipse cx="82" cy="72" rx="7" ry="4" fill="#ff2bd6" opacity=".45"/>
+          </g>
+        </defs>
+
+        <!-- floor shadow -->
+        <ellipse cx="300" cy="812" rx="250" ry="26" fill="#000" opacity=".07"/>
+
+        <!-- bottom crate -->
+        <g class="crate">
+          <path d="M90 520 L330 520 L330 800 L90 800 Z" fill="url(#devO)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M330 520 L470 440 L470 720 L330 800 Z" fill="url(#devOs)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M90 520 L230 440 L470 440 L330 520 Z" fill="#ffb064" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <!-- grey crate right -->
+        <g class="crate">
+          <path d="M400 640 L540 640 L540 800 L400 800 Z" fill="url(#devG)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M540 640 L580 616 L580 776 L540 800 Z" fill="#bdbdbd" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M400 640 L440 616 L580 616 L540 640 Z" fill="#f2f2f2" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <!-- top crate -->
+        <g class="crate">
+          <path d="M150 300 L330 300 L330 470 L150 470 Z" fill="url(#devO)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M330 300 L420 248 L420 418 L330 470 Z" fill="url(#devOs)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M150 300 L240 248 L420 248 L330 300 Z" fill="#ffb064" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <!-- missing-texture crate leaning -->
+        <g transform="rotate(-12 110 470)"><g class="crate">
+          <path d="M40 400 L150 400 L150 510 L40 510 Z" fill="url(#miss)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M150 400 L190 376 L190 486 L150 510 Z" fill="#7a1068" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M40 400 L80 376 L190 376 L150 400 Z" fill="#ff7be6" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        </g></g>
+
+        <!-- hazard tape across bottom crate (clickable: noclip) -->
+        <g class="stk" data-act="noclip" data-tip="noclip">
+          <path d="M70 640 L350 592 L358 636 L78 684 Z" fill="url(#haz)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <text x="214" y="647" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="22" fill="#fff" stroke="#111" stroke-width="5" paint-order="stroke" transform="rotate(-9.7 214 640)">NOCLIP</text>
+        </g>
+
+        <!-- YouTube "watch" sign sticker (opens videos) -->
+        <g class="stk" data-act="videos" data-tip="watch videos">
+          <path d="M118 548 H292 a14 14 0 0 1 14 14 V598 a14 14 0 0 1 -14 14 H140 L108 580 Z" fill="#ff3b30" stroke="#fff" stroke-width="7" stroke-linejoin="round" filter="url(#sh)"/>
+          <path d="M118 548 H292 a14 14 0 0 1 14 14 V598 a14 14 0 0 1 -14 14 H140 L108 580 Z" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M150 566 L172 580 L150 594 Z" fill="#fff"/>
+          <text x="186" y="591" font-family="Unbounded" font-weight="900" font-size="28" fill="#fff">videos</text>
+        </g>
+
+        <!-- birthday star sticker -->
+        <g class="stk" data-act="hbd" data-tip="С ДР!">
+          <path d="M392 504 l14 26 29 4 -21 20 5 29 -27 -14 -27 14 5 -29 -21 -20 29 -4 Z" fill="#ffd400" stroke="#fff" stroke-width="7" stroke-linejoin="round" filter="url(#sh)"/>
+          <path d="M392 504 l14 26 29 4 -21 20 5 29 -27 -14 -27 14 5 -29 -21 -20 29 -4 Z" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+          <text x="392" y="560" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="15" fill="#111">С ДР</text>
+        </g>
+
+        <!-- :3 speech bubble sticker -->
+        <g class="stk" data-act="meow" data-tip=":3">
+          <path d="M352 318 h76 a18 18 0 0 1 18 18 v24 a18 18 0 0 1 -18 18 h-44 l-18 16 v-16 h-14 a18 18 0 0 1 -18 -18 v-24 a18 18 0 0 1 18 -18 Z" fill="#00c2ff" stroke="#fff" stroke-width="7" stroke-linejoin="round" filter="url(#sh)" transform="rotate(8 390 350)"/>
+          <text x="390" y="362" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="30" fill="#fff" transform="rotate(8 390 350)">:3</text>
+        </g>
+
+        <!-- twitch live tag on top crate -->
+        <g class="stk" data-act="twitch" data-tip="twitch">
+          <rect x="174" y="360" width="128" height="44" rx="10" fill="#9146ff" stroke="#fff" stroke-width="6" filter="url(#sh)" transform="rotate(-6 238 382)"/>
+          <circle class="lamp" cx="198" cy="384" r="7" fill="#ff3b30" transform="rotate(-6 238 382)"/>
+          <text x="214" y="392" font-family="Unbounded" font-weight="900" font-size="20" fill="#fff" transform="rotate(-6 238 382)">LIVE?</text>
+        </g>
+
+        <!-- small stickers -->
+        <g class="stk" data-act="paws" data-tip="лапки">
+          <circle cx="150" cy="736" r="30" fill="#fff" stroke="#111" stroke-width="3" filter="url(#sh)"/>
+          <text x="150" y="747" text-anchor="middle" font-size="30">🐾</text>
+        </g>
+        <g class="stk" data-act="gg" data-tip="gg">
+          <rect x="236" y="720" width="76" height="40" rx="20" fill="#111" stroke="#fff" stroke-width="5" filter="url(#sh)" transform="rotate(10 274 740)"/>
+          <text x="274" y="748" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="20" fill="#ffd400" transform="rotate(10 274 740)">gg</text>
+        </g>
+        <g class="stk" data-act="tg" data-tip="telegram">
+          <rect x="420" y="660" width="96" height="30" rx="6" fill="#2aabee" stroke="#fff" stroke-width="5" filter="url(#sh)" transform="rotate(-4 468 675)"/>
+          <text x="468" y="681" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="13" fill="#fff" transform="rotate(-4 468 675)">@flyoff405</text>
+        </g>
+
+        <!-- cat on top -->
+        <g class="cat" id="cat" data-tip="boop">
+          <path class="tail" d="M352 236 q46 -10 40 -60 q-3 -18 12 -20" fill="none" stroke="#111" stroke-width="12" stroke-linecap="round"/>
+          <path class="tail" d="M352 236 q46 -10 40 -60 q-3 -18 12 -20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M210 276 q-6 -70 30 -86 h70 q38 14 30 86 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+          <g transform="translate(205 92) scale(1.55)">
+            <path d="M22 44 L24 10 L48 32 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M88 44 L86 10 L62 32 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M28 18 L42 31 L30 36Z" fill="#ff2bd6"/><path d="M82 18 L68 31 L80 36Z" fill="#ff2bd6"/>
+            <rect x="12" y="26" width="86" height="72" rx="32" fill="#fff" stroke="#111" stroke-width="3"/>
+            <g class="blink"><g id="pupils"><circle cx="40" cy="58" r="5.5" fill="#111"/><circle cx="70" cy="58" r="5.5" fill="#111"/><circle cx="42" cy="56" r="1.6" fill="#fff"/><circle cx="72" cy="56" r="1.6" fill="#fff"/></g></g>
+            <path d="M46 71 q4.5 5.5 9 0 q4.5 5.5 9 0" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="28" cy="72" rx="7" ry="4" fill="#ff2bd6" opacity=".45"/><ellipse cx="82" cy="72" rx="7" ry="4" fill="#ff2bd6" opacity=".45"/>
+          </g>
+          <!-- paws hanging over the edge -->
+          <ellipse cx="246" cy="290" rx="20" ry="13" fill="#fff" stroke="#111" stroke-width="4"/>
+          <ellipse cx="306" cy="290" rx="20" ry="13" fill="#fff" stroke="#111" stroke-width="4"/>
+          <path d="M240 290 v6 M252 290 v6 M300 290 v6 M312 290 v6" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="tip" id="tip"></div>
+    </div>
+  </aside>
+</div>
+
+<!-- videos panel -->
+<div class="ov" id="ov" aria-hidden="true" role="dialog" aria-label="Videos">
+  <div class="gal" id="gal">
+    <header class="ov-head">
+      <button class="back" id="back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg></button>
+      <h3 data-en="Videos &amp; Edits." data-ru="Видео и эдиты.">Videos &amp; Edits.</h3>
+    </header>
+    <div id="groups"></div>
+  </div>
+  <aside class="side">
+    <div class="art" id="art" aria-hidden="true">
+      <svg viewBox="0 0 240 240">
+        <defs>
+          <radialGradient id="clay" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#fbfbfb"/><stop offset=".55" stop-color="#e4e4e4"/><stop offset="1" stop-color="#c9c9c9"/></radialGradient>
+          <radialGradient id="clayD" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#b3b3b3"/></radialGradient>
+          <linearGradient id="clayS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d0d0d0"/><stop offset="1" stop-color="#bcbcbc"/></linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <ellipse cx="124" cy="214" rx="78" ry="10" fill="#000" opacity=".08" filter="url(#soft)"/>
+        <path d="M48 88 L54 22 Q58 14 66 20 L104 58 Z" fill="url(#clayS)"/>
+        <path d="M46 86 L50 24 Q54 16 62 22 L98 56 Z" fill="url(#clay)"/>
+        <path d="M196 88 L190 22 Q186 14 178 20 L140 58 Z" fill="url(#clayS)"/>
+        <path d="M194 86 L190 24 Q186 16 178 22 L142 56 Z" fill="url(#clay)"/>
+        <path d="M62 34 L86 58 L66 64 Z M182 34 L158 58 L178 64 Z" fill="#d2d2d2"/>
+        <rect x="30" y="50" width="188" height="158" rx="72" fill="url(#clayS)"/>
+        <rect x="24" y="44" width="188" height="156" rx="72" fill="url(#clay)"/>
+        <ellipse cx="86" cy="118" rx="13" ry="16" fill="url(#clayD)"/>
+        <ellipse cx="150" cy="118" rx="13" ry="16" fill="url(#clayD)"/>
+        <ellipse cx="82" cy="112" rx="4" ry="5" fill="#f2f2f2"/>
+        <ellipse cx="146" cy="112" rx="4" ry="5" fill="#f2f2f2"/>
+        <path d="M100 146 q9 11 18 0 q9 11 18 0" fill="none" stroke="#bdbdbd" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="96" cy="74" rx="34" ry="12" fill="#fff" opacity=".5" filter="url(#soft)"/>
+      </svg>
+    </div>
+    <ul id="gnav"><li class="mark" id="mark" aria-hidden="true"></li></ul>
+  </aside>
+</div>
+<div class="vtip" id="vtip"></div>
+
+<!-- console easter egg -->
+<div class="con" id="con" role="dialog" aria-label="console">
+  <div class="lg" id="lg"></div>
+  <div class="hs" id="hs"></div>
+  <div class="in"><span>]</span><input id="cin" autocomplete="off" spellcheck="false" placeholder="type help"></div>
+</div>
+
+<script>
+/* ===== data: real uploads on @flyo405 (ids + dates from his channel feed, views as of Dec 2026) ===== */
+const V={
+ "Gl-H6N_Ni8E":["НОВЫЕ БАГИ НА НОВОМ CACHE","8.7K",2026,"9:22"],
+ "M5OZJrib7XI":["Они Вернули Этот ЛЕГЕНДАРНЫЙ БАГ Спустя ГОД (и не только...)","3.6K",2025,"4:32"],
+ "We_7_sX7FrI":["PORTAL STRIKE 2","3.8K",2025,"13:39"],
+ "weTkj8XL1tk":["НО У МЕНЯ ЖЕ ЛАПКИ!","3.7K",2025,"11:13"],
+ "nVuRHVO7rfc":["КАК МЫ ПОЛНОСТЬЮ СЛОМАЛИ CS 2!","13K",2025,"15:20"],
+ "eLJpMLLNCK0":["С ДР МЕНЯ 2.1","5K",2024,"9:11"],
+ "BSnj37wZWrU":["ЭТО БЫЛО ГОД НАЗАД...","9.3K",2024,"8:15"],
+ "lSxAqkaIGdk":["Скачал МОД На НОВЫЕ СКИНЫ В cs 2","3.3K",2024,"8:18"],
+ "vtgGyKLy3AU":["Мы ВЕРНУЛИ DANGER ZONE !","2.9K",2024,"12:34"],
+ "BA8xGyKa-Q4":["РЕБЯТА, ВЫ КТО ТАКИЕ?","4.7K",2024,"12:04"],
+ "TWRqmk7GqR0":["Почему Я УШЕЛ В CS:GO 2016 Года (на время...)","9.9K",2024,"11:01"],
+ "-NXzo6kdrVI":["КАК ОДНИМ БАГОМ ПОБЕДИТЬ ЧИТЕРА В CS 2","26K",2024,"12:10"],
+ "K_idtIzK1aM":["БАБЕБЫ","4.9K",2024,"7:34"],
+ "zbzgrpEZcs4":["Лучше чем ЧИТЕРЫ (CS 2)","3.4K",2024,"16:25"],
+ "bD1ZwMLifPw":["НИЗКАЯ ГРАФИКА В CS 2","142K",2023,"4:13"],
+ "Qcxh_-Cb3DE":["ЧТО ПРОИСХОДИТ В CS2?","95K",2023,"5:59"],
+};
+const GROUPS=[
+ {en:"Latest",ru:"Новое",den:"The newest uploads on Flyo405, from the new Cache to Portal Strike 2.",dru:"Свежие видео на Flyo405, от нового Cache до Portal Strike 2.",ids:["Gl-H6N_Ni8E","M5OZJrib7XI","We_7_sX7FrI","weTkj8XL1tk"]},
+ {en:"Most watched",ru:"Популярное",den:"The ones everybody saw. Over 270K views between them.",dru:"То, что посмотрели все. Больше 270K просмотров на четверых.",ids:["bD1ZwMLifPw","Qcxh_-Cb3DE","-NXzo6kdrVI","nVuRHVO7rfc"]},
+ {en:"2025",ru:"2025",den:"Everything from 2025.",dru:"Всё за 2025.",ids:["M5OZJrib7XI","We_7_sX7FrI","weTkj8XL1tk","nVuRHVO7rfc"]},
+ {en:"2024",ru:"2024",den:"Everything from 2024, including a birthday video.",dru:"Всё за 2024, включая видео на др.",ids:["eLJpMLLNCK0","BSnj37wZWrU","lSxAqkaIGdk","vtgGyKLy3AU","BA8xGyKa-Q4","TWRqmk7GqR0","-NXzo6kdrVI","K_idtIzK1aM","zbzgrpEZcs4"]},
+ {en:"2023",ru:"2023",den:"The early CS2 days.",dru:"Первые дни CS2.",ids:["bD1ZwMLifPw","Qcxh_-Cb3DE"]},
+];
+document.getElementById('vcount').textContent=Object.keys(V).length;
+
+/* ===== language ===== */
+let LANG='en';
+function setLang(l){
+  LANG=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l]);
+  document.querySelectorAll('[data-en-html]').forEach(e=>e.innerHTML=e.dataset[l+'Html']);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  buildGallery();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);blip(660)});
+
+/* ===== sound (generated, off by default) ===== */
+let SOUND=false,ac;
+function blip(f=520,d=.06,type='triangle',vol=.06){
+  if(!SOUND)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.5,ac.currentTime+d);
+  g.gain.setValueAtTime(vol,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d+.08);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d+.1);
+}
+function meow(){if(!SOUND)return;ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';const t=ac.currentTime;o.frequency.setValueAtTime(700,t);o.frequency.linearRampToValueAtTime(1050,t+.12);o.frequency.linearRampToValueAtTime(560,t+.38);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.05,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.42);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1800;o.connect(f).connect(g).connect(ac.destination);o.start();o.stop(t+.45)}
+const snd=document.getElementById('snd');
+snd.onclick=()=>{SOUND=!SOUND;snd.classList.toggle('on',SOUND);snd.setAttribute('aria-pressed',SOUND);snd.querySelectorAll('.w1,.w2').forEach(p=>p.style.opacity=SOUND?1:.25);blip(880)};
+snd.querySelectorAll('.w1,.w2').forEach(p=>p.style.opacity=.25);
+document.querySelectorAll('.ico,.explore').forEach(e=>e.addEventListener('pointerenter',()=>blip(440,.03,'sine',.03)));
+
+/* ===== videos panel ===== */
+const ov=document.getElementById('ov'),gal=document.getElementById('gal'),groupsEl=document.getElementById('groups'),gnav=document.getElementById('gnav'),mark=document.getElementById('mark'),art=document.getElementById('art'),vtip=document.getElementById('vtip');
+let ACTIVE=0;
+function buildGallery(){
+  groupsEl.innerHTML='';gnav.querySelectorAll('li:not(.mark)').forEach(l=>l.remove());
+  GROUPS.forEach((g,i)=>{
+    const li=document.createElement('li');li.innerHTML=`<button data-i="${i}"><b style="font-weight:inherit">${g[LANG]}</b><span>${g.ids.length}</span></button>`;gnav.appendChild(li);
+    const s=document.createElement('section');s.className='grp';s.id='g'+i;
+    s.innerHTML=`<h4>${g[LANG]}</h4><p>${LANG==='en'?g.den:g.dru}</p><div class="shelf"><div class="track">`+g.ids.map(id=>{const[t,v,y,d]=V[id];
+      return `<a class="vc" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" draggable="false" data-t="${t.replace(/"/g,'&quot;')}" data-m="${v} · ${y}" aria-label="${t.replace(/"/g,'&quot;')}, ${v} ${LANG==='en'?'views':'просмотров'}, ${y}"><span class="im"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" draggable="false"></span><span class="du">${d}</span></a>`}).join('')+`</div></div>`;
+    groupsEl.appendChild(s);
+  });
+  gnav.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=document.getElementById('g'+b.dataset.i);gal.scrollTo({top:t.offsetTop-40,behavior:'smooth'});blip(600)});
+  wireShelves();setActive(ACTIVE,true);requestAnimationFrame(bendAll);
+}
+function setActive(i,quiet){
+  const bs=gnav.querySelectorAll('button');if(!bs[i])return;
+  bs.forEach((b,k)=>b.classList.toggle('act',k===i));
+  const li=bs[i].parentElement;mark.style.height=li.offsetHeight+'px';mark.style.transform=`translateY(${li.offsetTop}px)`;
+  if(i!==ACTIVE&&!quiet){art.classList.remove('bump');void art.offsetWidth;art.classList.add('bump');blip(480,.04,'sine',.03)}
+  ACTIVE=i;
+}
+gal.addEventListener('scroll',()=>{
+  vtip.classList.remove('show');
+  let cur=0;groupsEl.querySelectorAll('.grp').forEach((s,i)=>{if(s.offsetTop-gal.scrollTop<gal.clientHeight*.45)cur=i});
+  if(gal.scrollTop+gal.clientHeight>=gal.scrollHeight-4)cur=GROUPS.length-1;
+  if(cur!==ACTIVE)setActive(cur);
+},{passive:true});
+
+/* cards bend away toward the right edge, like a curved shelf */
+function bend(shelf){
+  const r=shelf.getBoundingClientRect(),start=r.left+r.width*.34,span=r.right-start;
+  shelf.querySelectorAll('.vc').forEach(c=>{
+    const b=c.getBoundingClientRect(),x=(b.left+b.width*.5-start)/span,t=Math.max(0,Math.min(1.3,x));
+    c.style.transform=t>0?`rotateY(${(-Math.pow(t,1.6)*40).toFixed(2)}deg) translateZ(${(-t*50).toFixed(1)}px)`:'';
+  });
+}
+function bendAll(){groupsEl.querySelectorAll('.shelf').forEach(bend)}
+addEventListener('resize',bendAll);
+function wireShelves(){
+  groupsEl.querySelectorAll('.shelf').forEach(sh=>{
+    sh.addEventListener('scroll',()=>{vtip.classList.remove('show');requestAnimationFrame(()=>bend(sh))},{passive:true});
+    // drag to scroll with a mouse
+    let down=false,sx=0,sl=0,moved=false;
+    sh.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=sh.scrollLeft});
+    addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;sh.classList.add('drag')}sh.scrollLeft=sl-dx});
+    addEventListener('pointerup',()=>{if(!down)return;down=false;setTimeout(()=>sh.classList.remove('drag'),0)});
+    sh.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+    // vertical wheel stays vertical; trackpad sideways scroll works natively
+  });
+  groupsEl.querySelectorAll('.vc').forEach(c=>{
+    c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;vtip.innerHTML=`${c.dataset.t}<small>${c.dataset.m}</small>`;vtip.classList.add('show');blip(520,.03,'sine',.025)});
+    c.addEventListener('pointermove',e=>{vtip.style.left=e.clientX+'px';vtip.style.top=e.clientY+'px'});
+    c.addEventListener('pointerleave',()=>vtip.classList.remove('show'));
+  });
+}
+function openOv(){groupsEl.querySelectorAll('.shelf').forEach(sh=>sh.scrollLeft=0);ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';blip(700,.08);requestAnimationFrame(()=>{bendAll();setActive(ACTIVE,true)});setTimeout(()=>document.getElementById('back').focus({preventScroll:true}),350)}
+function closeOv(){ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';vtip.classList.remove('show');blip(400,.08)}
+document.getElementById('explore').onclick=openOv;
+document.getElementById('back').onclick=closeOv;
+// deep links: index.html#videos opens the panel, #ru switches language
+if(location.hash==='#videos')requestAnimationFrame(openOv);
+if(location.hash==='#ru')setLang('ru');
+
+/* ===== scene interactions ===== */
+const tip=document.getElementById('tip'),scene=document.querySelector('.scene'),cat=document.getElementById('cat');
+document.querySelectorAll('#scene [data-tip]').forEach(el=>{
+  el.addEventListener('pointerenter',()=>{tip.textContent=el.dataset.tip;tip.classList.add('show');blip(560,.03,'sine',.03)});
+  el.addEventListener('pointerleave',()=>tip.classList.remove('show'));
+  el.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px'});
+});
+function boop(){cat.classList.remove('boop');void cat.getBoundingClientRect();cat.classList.add('boop');meow()}
+cat.addEventListener('click',boop);
+const ACT={
+  videos:openOv,
+  hbd:()=>confetti(),
+  meow:boop,
+  twitch:()=>open('https://www.twitch.tv/flyo405','_blank','noopener'),
+  tg:()=>open('https://t.me/flyoff405','_blank','noopener'),
+  paws:()=>{document.body.style.cursor=document.body.style.cursor?'':"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='24' font-size='24'%3E🐾%3C/text%3E%3C/svg%3E\") 8 8, auto";boop()},
+  gg:()=>{blip(523,.08);setTimeout(()=>blip(659,.08),90);setTimeout(()=>blip(784,.12),180)},
+  noclip:()=>run('noclip'),
+};
+document.querySelectorAll('#scene .stk').forEach(el=>el.addEventListener('click',()=>{ACT[el.dataset.act]?.();blip(760,.05)}));
+function confetti(){
+  blip(523,.08);setTimeout(()=>blip(784,.1),110);
+  for(let i=0;i<70;i++){const c=document.createElement('span');c.className='conf';c.textContent=[':3','🎂','🐾','✦','gg'][i%5];c.style.left=Math.random()*100+'vw';c.style.color=['#ff2bd6','#00c2ff','#ff7a00','#ffd400','#111'][i%5];c.style.setProperty('--r',(Math.random()*720-360)+'deg');c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}
+}
+
+/* ===== console easter egg ===== */
+const con=document.getElementById('con'),lg=document.getElementById('lg'),cin=document.getElementById('cin');
+function out(s,c=''){const d=document.createElement('div');d.className=c;d.textContent=s;lg.appendChild(d);lg.scrollTop=1e9}
+function toggleCon(o){con.classList.toggle('open',o??!con.classList.contains('open'));if(con.classList.contains('open')){setTimeout(()=>cin.focus(),60);blip(300,.06,'square',.03)}}
+addEventListener('keydown',e=>{
+  if(['`','~','ё','Ё'].includes(e.key)){e.preventDefault();toggleCon()}
+  else if(e.key==='Escape'){if(con.classList.contains('open'))toggleCon(false);else if(ov.classList.contains('open'))closeOv()}
+});
+const HELP={help:'this list',noclip:'the cat floats free',sv_gravity:'sv_gravity 0 → the page floats',hbd:'birthday tradition',videos:'open the videos',sound:'toggle sound',lang:'lang ru / lang en',clear:'clear',quit:'try it'};
+let NOCLIP=false;
+const CMD={
+  help:()=>{out('commands:','y');Object.keys(HELP).forEach(k=>out('  '+k.padEnd(11)+'— '+HELP[k]))},
+  noclip:()=>{NOCLIP=!NOCLIP;cat.style.transition='transform .8s cubic-bezier(.3,1.4,.5,1)';cat.style.transform=NOCLIP?'translate(-60px,330px)':'';out('noclip '+(NOCLIP?'ON — the cat went through the crate':'OFF'),'ok')},
+  sv_gravity:a=>{const v=parseFloat(a);if(isNaN(v))return out('usage: sv_gravity 0','er');document.body.classList.toggle('lowgrav',v<200);out('sv_gravity '+v,'ok')},
+  hbd:()=>{confetti();out('С ДР!!! :3','y')},
+  videos:()=>{toggleCon(false);openOv()},
+  sound:()=>{snd.click();out('sound '+(SOUND?'on':'off'),'ok')},
+  lang:a=>{if(a!=='ru'&&a!=='en')return out('usage: lang ru | lang en','er');setLang(a);out('lang '+a,'ok')},
+  clear:()=>lg.innerHTML='',
+  quit:()=>out("you can't quit cs. you can only take a break :3",'er'),
+};
+function run(raw){out('] '+raw,'u');const[c,...a]=raw.toLowerCase().split(/\s+/);(CMD[c]||(()=>out('unknown command: '+c+' (type help)','er')))(a[0])}
+cin.addEventListener('keydown',e=>{if(e.key==='Enter'&&cin.value.trim()){run(cin.value.trim());cin.value=''}});
+['help','noclip','sv_gravity 0','hbd','videos','sound'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{run(c);cin.focus()};document.getElementById('hs').appendChild(b)});
+out('flyo — build 405','y');out('type help, or click a command :3','u');
+
+buildGallery();
+
+/* ===== polish: stagger, eyes, tilt ===== */
+document.querySelectorAll('#scene .crate').forEach((el,i)=>el.style.setProperty('--i',i));
+document.querySelectorAll('#scene .stk').forEach((el,i)=>el.style.setProperty('--i',i+3));
+cat.style.setProperty('--i',12);
+const pupils=document.getElementById('pupils'),svgEl=document.getElementById('scene');
+const fine=matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+let raf=0,mx=innerWidth/2,my=innerHeight/2;
+function look(){
+  raf=0;
+  const r=cat.getBoundingClientRect(),cx=r.left+r.width*.45,cy=r.top+r.height*.35;
+  const dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300);
+  pupils.setAttribute('transform',`translate(${(dx/d*3.2*k).toFixed(2)} ${(dy/d*3.2*k).toFixed(2)})`);
+  if(fine){const sr=svgEl.getBoundingClientRect();const nx=(mx-(sr.left+sr.width/2))/innerWidth,ny=(my-(sr.top+sr.height/2))/innerHeight;
+    svgEl.style.setProperty('--ry',(nx*7).toFixed(2)+'deg');svgEl.style.setProperty('--rx',(-ny*5).toFixed(2)+'deg')}
+}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(look)},{passive:true});
+</script>
+</body>
+</html>

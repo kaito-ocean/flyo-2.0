@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flyo — cs2 content creator :3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141414; --panel:#1c1c1c; --line:#2e2e2e; --dim:#8a8a83; --text:#ecebe4;
+  --orange:#ff8a1f; --pink:#ff3df5; --cyan:#3df5ff; --yellow:#ffe14d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:14px/1.7 "JetBrains Mono",ui-monospace,monospace;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pink);color:#000}
+.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
+.left{padding:40px 60px 60px;max-width:760px;position:relative;z-index:2}
+.right{position:sticky;top:0;height:100vh;overflow:hidden;border-left:1px solid var(--line)}
+
+/* ---------- nav ---------- */
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+.logo{font:900 18px "Unbounded";color:var(--text);margin-right:auto;letter-spacing:-.02em}
+.logo b{color:var(--pink);font-weight:900}
+nav a:hover{color:var(--text)}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;padding:0 6px;font-size:11px;color:var(--text);background:var(--panel);cursor:pointer}
+.kbd:hover{border-color:var(--orange);color:var(--orange)}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{all:unset;cursor:pointer;padding:0 7px;font-size:11px;color:var(--dim)}
+.lang button.on{background:var(--text);color:#000}
+
+/* ---------- hero ---------- */
+.hero{margin-top:90px}
+.hello{color:var(--dim);font-size:13px;margin-bottom:14px}
+.hello .cat{color:var(--pink)}
+h1{font:900 clamp(40px,5.4vw,80px)/.95 "Unbounded";letter-spacing:-.045em;text-transform:lowercase}
+h1 .g{position:relative;display:inline-block;color:var(--text)}
+h1 .g::before,h1 .g::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none}
+h1 .g::before{color:var(--cyan);clip-path:inset(10% 0 55% 0);transform:translate(-3px,0);animation:g1 3.2s infinite steps(1)}
+h1 .g::after{color:var(--pink);clip-path:inset(58% 0 8% 0);transform:translate(3px,0);animation:g2 2.7s infinite steps(1)}
+@keyframes g1{0%,86%{transform:translate(0);opacity:0}88%{transform:translate(-5px,-2px);opacity:.9}92%{transform:translate(4px,1px)}96%{opacity:0}}
+@keyframes g2{0%,80%{transform:translate(0);opacity:0}82%{transform:translate(6px,2px);opacity:.9}87%{transform:translate(-3px,0)}90%{opacity:0}}
+h1 .dim{color:#3a3a37}
+h1 .face{color:var(--pink);font-family:"JetBrains Mono";font-weight:700;letter-spacing:0;font-size:.6em;vertical-align:.18em}
+
+.lede{margin-top:30px;max-width:560px;color:#c9c8c0}
+.lede mark{background:none;color:var(--text);border-bottom:2px solid var(--orange)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{font-size:12px;padding:2px 9px;border:1px solid var(--line);background:var(--panel)}
+.tag i{font-style:normal;color:var(--orange)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border:1px solid var(--line)}
+.stat{padding:14px 16px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:800 26px "Unbounded";letter-spacing:-.03em}
+.stat span{color:var(--dim);font-size:11.5px}
+
+/* ---------- sections ---------- */
+section{margin-top:84px}
+h2{font:500 12px "JetBrains Mono";color:var(--dim);letter-spacing:.06em;margin-bottom:18px;display:flex;gap:12px;align-items:center}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h2 em{font-style:normal;color:var(--orange)}
+
+/* bug tracker */
+.bugs{display:grid;gap:8px}
+.bug{display:grid;grid-template-columns:144px minmax(0,1fr) auto;align-items:center;gap:16px;padding:8px 14px 8px 8px;background:var(--panel);border:1px solid var(--line);position:relative;transition:transform .15s,border-color .15s}
+.bug:hover{border-color:var(--text);transform:translateX(4px)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='8' height='8' fill='%23ff3df5'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23ff3df5'/%3E%3C/svg%3E") #000;transition:box-shadow .15s}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.2) brightness(.8);transition:filter .25s,transform .35s}
+.thumb::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);pointer-events:none;transition:opacity .25s}
+.bug:hover .thumb{box-shadow:-3px 0 0 var(--cyan),3px 0 0 var(--pink)}
+.bug:hover .thumb img{filter:none;transform:scale(1.06)}
+.bug:hover .thumb::after{opacity:0}
+.thumb .dur{position:absolute;right:4px;bottom:4px;z-index:2;background:rgba(0,0,0,.82);font-size:10px;line-height:1.5;padding:0 4px}
+.bug .id{display:block;font-size:10.5px;color:var(--dim);margin-bottom:2px}
+.bug .t{font-weight:500;min-width:0}
+.bug .t b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bug .t small{display:block;color:var(--dim);font-weight:400;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bug .t small:empty,.bug > span:empty{display:none}
+.sev{font-size:10.5px;padding:1px 7px;text-transform:uppercase;letter-spacing:.06em;border:1px solid;white-space:nowrap}
+.sev.crit{color:var(--pink);border-color:var(--pink)}
+.sev.major{color:var(--orange);border-color:var(--orange)}
+.sev.minor{color:var(--cyan);border-color:var(--cyan)}
+.note{color:var(--dim);font-size:11.5px;margin-top:12px}
+.more{border-bottom:1px solid var(--dim)}
+.more:hover{color:var(--text);border-color:var(--text)}
+
+/* channels as sticker cards */
+.chans{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.chan{padding:16px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:4px;min-height:118px;position:relative;transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+.chan:hover{transform:rotate(-1.5deg) scale(1.02);border-color:var(--text)}
+.chan:nth-child(2):hover{transform:rotate(1.5deg) scale(1.02)}
+.chan .k{font-size:11px;color:var(--dim)}
+.chan .n{font:800 18px "Unbounded";letter-spacing:-.02em}
+.chan .d{color:#bdbcb4;font-size:12.5px;margin-top:auto}
+.chan .arrow{position:absolute;top:14px;right:16px;color:var(--dim)}
+.chan.yt{border-left:3px solid var(--pink)}
+.chan.yt2{border-left:3px solid var(--orange)}
+.chan.tw{border-left:3px solid var(--cyan)} .chan.tg{border-left:3px solid var(--yellow)}
+
+/* birthday tradition */
+.hbd{display:flex;gap:10px;flex-wrap:wrap}
+.cake{flex:1 1 140px;border:1px dashed var(--line);padding:12px 14px;font-size:12px}
+.cake b{display:block;font:800 15px "Unbounded";margin-bottom:2px}
+.cake span{color:var(--dim)}
+
+footer{margin-top:90px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* secrets revealed by wallhack */
+.secret{display:none;color:var(--yellow);font-size:11.5px;border:1px dashed var(--yellow);padding:2px 8px;margin-top:8px;width:max-content;max-width:100%}
+body.xray .secret{display:block}
+body.xray .left *:not(.secret):not(h1 *){outline:1px solid rgba(255,61,245,.35);outline-offset:-1px}
+
+/* ---------- right: noclip room ---------- */
+.room{position:absolute;inset:0;background:#202020;cursor:crosshair}
+.room > svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.mascot{position:absolute;left:0;top:0;width:110px;height:110px;pointer-events:none;will-change:transform;z-index:3}
+.mascot .body{animation:bob 2.4s ease-in-out infinite;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.trail{position:absolute;left:0;top:0;width:110px;height:110px;pointer-events:none;opacity:.18;z-index:2}
+.hud{position:absolute;font-size:11.5px;color:#9b9b94;z-index:4;line-height:1.6;text-shadow:0 1px 0 #000}
+.hud b{color:var(--text);font-weight:500}
+.hud.tl{top:22px;left:24px}.hud.tr{top:22px;right:24px;text-align:right}
+.hud.bl{bottom:22px;left:24px}.hud.br{bottom:22px;right:24px;text-align:right}
+.hud .on{color:var(--cyan)}
+.pill{display:inline-block;background:var(--cyan);color:#000;padding:0 6px;font-weight:700}
+.tp{position:absolute;width:10px;height:10px;border:2px solid var(--cyan);border-radius:50%;transform:translate(-50%,-50%);animation:tp .6s ease-out forwards;pointer-events:none;z-index:2}
+@keyframes tp{to{width:120px;height:120px;opacity:0}}
+
+/* ---------- console ---------- */
+.console{position:fixed;left:50%;top:0;transform:translate(-50%,-105%);width:min(720px,94vw);background:rgba(18,18,18,.96);border:1px solid #444;border-top:0;z-index:50;transition:transform .22s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 60px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.console.open{transform:translate(-50%,0)}
+.c-bar{display:flex;justify-content:space-between;padding:6px 12px;background:#2a2a2a;font-size:11px;color:var(--dim)}
+.c-log{height:220px;overflow:auto;padding:10px 12px;font-size:12.5px;white-space:pre-wrap}
+.c-log .u{color:var(--dim)} .c-log .ok{color:var(--cyan)} .c-log .err{color:var(--pink)} .c-log .y{color:var(--yellow)}
+.c-in{display:flex;border-top:1px solid #333}
+.c-in span{padding:8px 0 8px 12px;color:var(--orange)}
+.c-in input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;padding:8px 10px}
+.c-hints{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
+.c-hints button{all:unset;cursor:pointer;font-size:11px;color:var(--dim);border:1px solid #333;padding:0 6px}
+.c-hints button:hover{color:var(--text);border-color:var(--text)}
+
+/* effects */
+body.lowgrav .float{animation:float var(--d,6s) ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(var(--x,0),var(--y,-30px)) rotate(var(--r,2deg))}}
+body.noclip .drag{cursor:grab;outline:1px dashed var(--cyan);outline-offset:2px}
+body.noclip .drag:active{cursor:grabbing}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,3px)}80%{transform:translate(2px,-1px)}}
+.conf{position:fixed;top:-30px;z-index:60;pointer-events:none;font:700 18px "JetBrains Mono";animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
+body.paws, body.paws *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='24' font-size='24'%3E🐾%3C/text%3E%3C/svg%3E") 8 8, auto!important}
+
+@media (max-width:980px){
+  .wrap{grid-template-columns:1fr}
+  .right{position:relative;height:420px;border-left:0;border-top:1px solid var(--line)}
+  .left{padding:28px 20px 40px}
+  .hero{margin-top:56px}
+  .chans{grid-template-columns:1fr}
+  .bug{grid-template-columns:112px minmax(0,1fr);gap:12px}.bug .sev{grid-column:2;justify-self:start;margin-top:-6px}.bug .t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+  .stat b{font-size:20px}
+}
+@media (hover:none){.thumb img{filter:none}.thumb::after{opacity:.4}}
+@media (prefers-reduced-motion:reduce){
+  h1 .g::before,h1 .g::after,.mascot .body{animation:none}
+  body.lowgrav .float{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- developer console -->
+<div class="console" id="console" role="dialog" aria-label="console">
+  <div class="c-bar"><span>developer console</span><span>press <b>~</b> or esc to close</span></div>
+  <div class="c-log" id="log"></div>
+  <div class="c-hints" id="hints"></div>
+  <div class="c-in"><span>]</span><input id="cin" autocomplete="off" spellcheck="false" placeholder="type help"></div>
+</div>
+
+<div class="wrap">
+<main class="left">
+  <nav>
+    <a class="logo" href="#">flyo<b>.</b></a>
+    <a href="#videos" data-en="videos" data-ru="видео">videos</a>
+    <a href="#chans" data-en="channels" data-ru="каналы">channels</a>
+    <span class="kbd" id="openConsole" title="open the console">~ console</span>
+    <div class="lang"><button class="on" data-l="en">en</button><button data-l="ru">ru</button></div>
+  </nav>
+
+  <div class="hero">
+    <p class="hello drag float" style="--y:-14px;--d:5s"><span data-en="hi, i'm" data-ru="привет, я">hi, i'm</span> flyo <span class="cat">:3</span></p>
+    <h1 class="drag float" style="--d:7s;--r:-1deg">
+      <span class="g" data-t="cs2">cs2</span> <span class="dim" data-en="content" data-ru="контент">content</span><br>
+      <span data-en="creator" data-ru="мейкер">creator</span> <span class="face">:3</span>
+    </h1>
+    <p class="lede drag float" style="--y:-22px;--d:8s" data-en-html="i make <mark>cs2 videos</mark>: funny moments with friends, edits, custom mods and game modes, and whatever weird stuff happens when a new update drops. sometimes there is also dancing." data-ru-html="делаю <mark>видео по cs2</mark>: смешные моменты с друзьями, эдиты, моды и кастомные режимы, и всё странное, что случается после новых обновлений. иногда ещё танцую.">i make <mark>cs2 videos</mark>: funny moments with friends, edits, custom mods and game modes, and whatever weird stuff happens when a new update drops. sometimes there is also dancing.</p>
+    <div class="tags">
+      <span class="tag drag float" style="--x:8px;--y:-40px;--d:6s"><i>#</i> funny moments</span>
+      <span class="tag drag float" style="--x:-6px;--y:-26px;--d:7s"><i>#</i> edits</span>
+      <span class="tag drag float" style="--x:4px;--y:-50px;--d:5s"><i>#</i> mods</span>
+      <span class="tag drag float" style="--x:-10px;--y:-34px;--d:9s"><i>#</i> streams</span>
+      <span class="tag drag float" style="--x:2px;--y:-20px;--d:6.5s"><i>#</i> updates</span>
+    </div>
+    <p class="secret">wallhack on. you found the hidden line :3 — now type <b>hbd</b></p>
+  </div>
+
+  <div class="stats drag float" style="--y:-16px;--d:10s">
+    <div class="stat"><b>13.9K</b><span data-en="subs on the main channel" data-ru="подписчиков на основе">subs on the main channel</span></div>
+    <div class="stat"><b>230K</b><span data-en="views on the top video" data-ru="просмотров у топ видео">views on the top video</span></div>
+    <div class="stat"><b>47</b><span data-en="videos on the main channel" data-ru="видео на основе">videos on the main channel</span></div>
+  </div>
+
+  <section id="videos">
+    <h2><span data-en="recent videos" data-ru="последние видео">recent videos</span> <em>/ flyo405</em></h2>
+    <div class="bugs" id="buglist"></div>
+    <p class="note"><a class="more" href="https://www.youtube.com/@flyo405/videos" target="_blank" rel="noopener" data-en="all videos on youtube ↗" data-ru="все видео на youtube ↗">all videos on youtube ↗</a></p>
+  </section>
+
+  <section id="chans">
+    <h2 data-en="where to find me" data-ru="где меня найти">where to find me</h2>
+    <div class="chans">
+      <a class="chan yt drag" href="https://www.youtube.com/@flyo405" target="_blank" rel="noopener"><span class="k">youtube · main</span><span class="n">Flyo405</span><span class="d" data-en="the main channel, cs2 only :D" data-ru="канал, по кске чист :D">the main channel, cs2 only :D</span><span class="arrow">↗</span></a>
+      <a class="chan yt2 drag" href="https://www.youtube.com/@flyocs" target="_blank" rel="noopener"><span class="k">youtube · 3rd channel</span><span class="n">flyo</span><span class="d" data-en="funny moments in cs2 :3" data-ru="смешные моменты в cs2 :3">funny moments in cs2 :3</span><span class="arrow">↗</span></a>
+      <a class="chan tw drag" href="https://www.twitch.tv/flyo405" target="_blank" rel="noopener"><span class="k">twitch</span><span class="n">flyo405</span><span class="d" data-en="live cs2 streams" data-ru="стримы по cs2">live cs2 streams</span><span class="arrow">↗</span></a>
+      <a class="chan tg drag" href="https://t.me/flyoff405" target="_blank" rel="noopener"><span class="k">telegram</span><span class="n">flyoff405</span><span class="d" data-en="news, memes, new videos first" data-ru="новости, мемы, новые видео первыми">news, memes, new videos first</span><span class="arrow">↗</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-en="annual tradition" data-ru="ежегодная традиция">annual tradition</h2>
+    <div class="hbd">
+      <div class="cake drag"><b>С ДР МЕНЯ 2.0</b><span>78K views</span></div>
+      <a class="cake drag" href="https://www.youtube.com/watch?v=eLJpMLLNCK0" target="_blank" rel="noopener"><b>С ДР МЕНЯ 2.1 ↗</b><span>5K views</span></a>
+      <div class="cake drag"><b>3.0 ?</b><span data-en="coming soon™" data-ru="скоро™">coming soon™</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 flyo · <span>gg :3</span></span>
+    <span><span class="kbd" id="openConsole2">~</span> <span data-en="try the console" data-ru="открой консоль">try the console</span></span>
+  </footer>
+</main>
+
+<aside class="right">
+  <div class="room" id="room">
+    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="dev" width="64" height="64" patternUnits="userSpaceOnUse">
+          <rect width="64" height="64" fill="#2a2a2a"/><rect width="32" height="32" fill="#333"/><rect x="32" y="32" width="32" height="32" fill="#333"/>
+          <path d="M0 .5H64M.5 0V64" stroke="#3d3d3d"/>
+        </pattern>
+        <pattern id="devO" width="64" height="64" patternUnits="userSpaceOnUse">
+          <rect width="64" height="64" fill="#c9661a"/><rect width="32" height="32" fill="#e0782a"/><rect x="32" y="32" width="32" height="32" fill="#e0782a"/>
+          <path d="M0 .5H64M.5 0V64" stroke="#f08b3a"/>
+        </pattern>
+        <pattern id="miss" width="32" height="32" patternUnits="userSpaceOnUse">
+          <rect width="32" height="32" fill="#000"/><rect width="16" height="16" fill="#ff3df5"/><rect x="16" y="16" width="16" height="16" fill="#ff3df5"/>
+        </pattern>
+      </defs>
+      <rect width="600" height="800" fill="url(#dev)"/>
+      <g>
+        <polygon points="60,250 280,250 280,520 60,520" fill="url(#devO)"/>
+        <polygon points="280,250 330,215 330,485 280,520" fill="#8f4610"/>
+        <polygon points="60,250 110,215 330,215 280,250" fill="#ffa04d"/>
+        <polygon points="380,430 560,430 560,700 380,700" fill="url(#dev)" stroke="#444"/>
+        <polygon points="380,430 420,400 600,400 560,430" fill="#4a4a4a"/>
+        <polygon points="420,140 530,140 530,250 420,250" fill="url(#miss)"/>
+        <polygon points="420,140 445,120 555,120 530,140" fill="#ff7ff8"/>
+        <polygon points="530,140 555,120 555,230 530,250" fill="#7a1b74"/>
+        <text x="440" y="275" font-family="JetBrains Mono" font-size="11" fill="#bbb">ERROR.mdl</text>
+      </g>
+      <g font-family="JetBrains Mono" font-size="12" fill="#cfcfc8" opacity=".75">
+        <text x="70" y="240">wall_01 · solid?</text>
+        <text x="390" y="420">player_clip</text>
+      </g>
+    </svg>
+    <svg class="trail" id="trail" viewBox="0 0 110 110"><use href="#cat"/></svg>
+    <div class="mascot" id="mascot">
+      <svg viewBox="0 0 110 110" class="body">
+        <g id="cat">
+          <path d="M22 40 L26 10 L46 30 Z" fill="#ecebe4" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M88 40 L84 10 L64 30 Z" fill="#ecebe4" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M28 18 L42 31 L30 36Z" fill="#ff3df5"/><path d="M82 18 L68 31 L80 36Z" fill="#ff3df5"/>
+          <rect x="14" y="26" width="82" height="68" rx="30" fill="#ecebe4" stroke="#141414" stroke-width="3"/>
+          <circle cx="40" cy="56" r="5" fill="#141414"/><circle cx="70" cy="56" r="5" fill="#141414"/>
+          <circle cx="42" cy="54" r="1.6" fill="#fff"/><circle cx="72" cy="54" r="1.6" fill="#fff"/>
+          <path d="M47 68 q4 5 8 0 q4 5 8 0" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="30" cy="70" rx="6" ry="3.5" fill="#ff3df5" opacity=".5"/><ellipse cx="80" cy="70" rx="6" ry="3.5" fill="#ff3df5" opacity=".5"/>
+          <ellipse cx="30" cy="96" rx="11" ry="8" fill="#ecebe4" stroke="#141414" stroke-width="3"/>
+          <ellipse cx="80" cy="96" rx="11" ry="8" fill="#ecebe4" stroke="#141414" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hud tl">noclip <span class="pill">ON</span><br>collision <b>who cares</b></div>
+    <div class="hud tr">pos <b id="pos">0 0 64</b><br>sv_cheats <b id="cheats">0</b></div>
+    <div class="hud bl" data-en-html="click anywhere to <b>teleport</b>" data-ru-html="кликни, чтобы <b>телепортироваться</b>">click anywhere to <b>teleport</b></div>
+    <div class="hud br">walls clipped <b id="found">0</b></div>
+  </div>
+</aside>
+</div>
+
+<script>
+/* ---------- recent videos: latest uploads on @flyo405 (ids + dates from his channel feed; views as of Dec 2026) ---------- */
+const VIDS=[
+ // [youtube id, original title, english gloss, views, upload date, length]
+ ["Gl-H6N_Ni8E","НОВЫЕ БАГИ НА НОВОМ CACHE","new bugs on the new cache","8.7K","apr 2026","9:22"],
+ ["M5OZJrib7XI","Они Вернули Этот ЛЕГЕНДАРНЫЙ БАГ Спустя ГОД (и не только...)","they brought back a legendary bug a year later","3.6K","sep 2025","4:32"],
+ ["We_7_sX7FrI","PORTAL STRIKE 2","","3.8K","aug 2025","13:39"],
+ ["weTkj8XL1tk","НО У МЕНЯ ЖЕ ЛАПКИ!","but i have paws!","3.7K","mar 2025","11:13"],
+ ["nVuRHVO7rfc","КАК МЫ ПОЛНОСТЬЮ СЛОМАЛИ CS 2!","how we completely broke cs 2","13K","jan 2025","15:20"],
+ ["eLJpMLLNCK0","С ДР МЕНЯ 2.1","happy birthday to me 2.1","5K","nov 2024","9:11"],
+ ["BSnj37wZWrU","ЭТО БЫЛО ГОД НАЗАД...","that was a year ago...","9.3K","nov 2024","8:15"],
+ ["lSxAqkaIGdk","Скачал МОД На НОВЫЕ СКИНЫ В cs 2","downloaded a mod for new skins in cs 2","3.3K","oct 2024","8:18"],
+];
+const bl=document.getElementById('buglist');
+VIDS.forEach(([id,t,en,v,date,len],i)=>{
+  const el=document.createElement('a');
+  el.className='bug drag'; el.href='https://www.youtube.com/watch?v='+id; el.target='_blank'; el.rel='noopener';
+  el.innerHTML=`<span class="thumb"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="dur">${len}</span></span>`+
+    `<span class="t"><span class="id">${date} · ${v} views</span><b>${t}</b><small data-en="${en}" data-ru="">${en}</small></span>`+
+    (i===0?`<span class="sev crit" data-en="latest" data-ru="новое">latest</span>`:'<span></span>');
+  bl.appendChild(el);
+});
+
+/* ---------- language ---------- */
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l]);
+  document.querySelectorAll('[data-en-html]').forEach(e=>e.innerHTML=e.dataset[l+'Html']);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* ---------- mascot noclip ---------- */
+const room=document.getElementById('room'),m=document.getElementById('mascot'),trail=document.getElementById('trail');
+let tx=200,ty=300,x=200,y=300,auto=true,idle=0,found=0,inWallPrev=false;
+room.addEventListener('pointermove',e=>{const r=room.getBoundingClientRect();tx=e.clientX-r.left-55;ty=e.clientY-r.top-55;auto=false;idle=performance.now()});
+room.addEventListener('click',e=>{
+  const r=room.getBoundingClientRect();x=tx=e.clientX-r.left-55;y=ty=e.clientY-r.top-55;
+  const p=document.createElement('i');p.className='tp';p.style.left=(x+55)+'px';p.style.top=(y+55)+'px';room.appendChild(p);setTimeout(()=>p.remove(),600);
+});
+function tick(now){
+  const r=room.getBoundingClientRect();
+  if(!auto&&now-idle>2500)auto=true;
+  if(auto){const s=now/1000;tx=r.width/2-55+Math.sin(s*.7)*r.width*.32;ty=r.height/2-55+Math.sin(s*1.1)*r.height*.3}
+  const px=x,py=y;x+=(tx-x)*.06;y+=(ty-y)*.06;
+  m.style.transform=`translate(${x}px,${y}px) scaleX(${tx<px?-1:1})`;
+  trail.style.transform=`translate(${px-(x-px)*6}px,${py-(y-py)*6}px)`;
+  document.getElementById('pos').textContent=`${Math.round(x)} ${Math.round(-y)} 64`;
+  // count a "bug" each time the cat clips into the orange wall
+  const wl=r.width*.1,wr=r.width*.47,wt=r.height*.27,wb=r.height*.62;
+  const inWall=x+55>wl&&x+55<wr&&y+55>wt&&y+55<wb;
+  if(inWall&&!inWallPrev){found++;document.getElementById('found').textContent=found}
+  inWallPrev=inWall;
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* ---------- console ---------- */
+const con=document.getElementById('console'),log=document.getElementById('log'),cin=document.getElementById('cin');
+function out(s,c=''){const d=document.createElement('div');d.className=c;d.textContent=s;log.appendChild(d);log.scrollTop=1e9}
+function toggle(open){con.classList.toggle('open',open??!con.classList.contains('open'));if(con.classList.contains('open'))setTimeout(()=>cin.focus(),50)}
+document.getElementById('openConsole').onclick=()=>toggle(true);
+document.getElementById('openConsole2').onclick=()=>toggle(true);
+addEventListener('keydown',e=>{
+  if(['`','~','ё','Ё'].includes(e.key)){e.preventDefault();toggle()}
+  else if(e.key==='Escape')toggle(false);
+});
+const state={noclip:false,cheats:0,paws:false};
+const HELP={help:'this list',noclip:'drag the page apart',sv_gravity:'sv_gravity 0 → everything floats',sv_cheats:'sv_cheats 1',wallhack:'see hidden stuff (needs sv_cheats 1)',hbd:'birthday tradition',give_paws:'paws as cursor',bug:'find a new bug',lang:'lang ru / lang en',clear:'clear console',quit:'try it'};
+const CMDS={
+  help:()=>{out('commands:','y');Object.keys(HELP).forEach(k=>out('  '+k.padEnd(11)+'— '+HELP[k]))},
+  noclip:()=>{state.noclip=!state.noclip;document.body.classList.toggle('noclip',state.noclip);out('noclip '+(state.noclip?'ON — drag anything on the page':'OFF'),'ok')},
+  sv_gravity:a=>{const v=parseFloat(a);if(isNaN(v))return out('usage: sv_gravity 0','err');document.body.classList.toggle('lowgrav',v<200);out('sv_gravity '+v+(v<200?'  (wheee)':''),'ok')},
+  sv_cheats:a=>{state.cheats=a==='1'?1:0;const c=document.getElementById('cheats');c.textContent=state.cheats;c.classList.toggle('on',!!state.cheats);out('sv_cheats '+state.cheats,'ok');if(state.cheats)out('now try: wallhack','u')},
+  wallhack:()=>{if(!state.cheats)return out("can't, sv_cheats is 0. nice try :3",'err');document.body.classList.toggle('xray');out('wallhack '+(document.body.classList.contains('xray')?'ON':'OFF'),'ok')},
+  hbd:()=>{out('С ДР!!! happy birthday :3','y');for(let i=0;i<60;i++){const c=document.createElement('span');c.className='conf';c.textContent=[':3',':D','🎂','🐾','✦'][i%5];c.style.left=Math.random()*100+'vw';c.style.color=['#ff3df5','#3df5ff','#ff8a1f','#ffe14d'][i%4];c.style.setProperty('--r',(Math.random()*720-360)+'deg');c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}},
+  give_paws:()=>{state.paws=!state.paws;document.body.classList.toggle('paws',state.paws);out(state.paws?'НО У МЕНЯ ЖЕ ЛАПКИ!':'paws removed','ok')},
+  bug:()=>{const l=document.querySelector('.left');l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');out('new bug found. reporting to valve... (they will not fix it)','y')},
+  lang:a=>{if(a!=='ru'&&a!=='en')return out('usage: lang ru | lang en','err');setLang(a);out('lang '+a,'ok')},
+  clear:()=>{log.innerHTML=''},
+  quit:()=>out("you can't quit cs. you can only take a break :3",'err'),
+};
+function run(raw){out('] '+raw,'u');const [c,...a]=raw.toLowerCase().split(/\s+/);(CMDS[c]||(()=>out('unknown command: '+c+'  (type help)','err')))(a[0])}
+cin.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const raw=cin.value.trim();cin.value='';if(raw)run(raw)});
+['help','noclip','sv_gravity 0','sv_cheats 1','wallhack','hbd','give_paws'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{run(c);cin.focus()};document.getElementById('hints').appendChild(b)});
+out('flyo.site — build 405','y');out('welcome. type help, or click a command below :3','u');
+
+/* ---------- noclip drag ---------- */
+document.querySelectorAll('.drag').forEach(el=>{
+  let sx,sy,ox=0,oy=0,moved=false;
+  el.addEventListener('pointerdown',e=>{if(!state.noclip)return;e.preventDefault();moved=false;sx=e.clientX-ox;sy=e.clientY-oy;el.setPointerCapture(e.pointerId);el.style.position='relative';el.style.zIndex=10});
+  el.addEventListener('pointermove',e=>{if(!state.noclip||!el.hasPointerCapture(e.pointerId))return;moved=true;ox=e.clientX-sx;oy=e.clientY-sy;el.style.translate=`${ox}px ${oy}px`});
+  el.addEventListener('click',e=>{if(state.noclip&&moved)e.preventDefault()});
+});
+</script>
+</body>
+</html>
